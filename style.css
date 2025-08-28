@@ -1,0 +1,210 @@
+/* Styling for the main body of the page */
+body {
+    font-family: 'Arial', sans-serif; /* A clear and common font */
+    background: linear-gradient(135deg, #0f4d1c 0%, #1a6a2a 100%); /* Deep green background for a casino feel */
+    color: white; /* White text for readability against the dark background */
+    display: flex; /* Use flexbox to center content */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    height: 100vh; /* Full viewport height */
+    margin: 0; /* No default margins */
+    overflow: hidden; /* Hide any overflow */
+    animation: bg-move 10s linear infinite alternate; /* Gentle background movement for visual interest */
+}
+
+/* Keyframe animation for subtle background movement */
+@keyframes bg-move {
+    0% { background-position: 0% 50%; } /* Start at left center */
+    100% { background-position: 100% 50%; } /* Move to right center */
+}
+
+/* Styling for the main game container */
+#game-container {
+    background: rgba(26, 106, 42, 0.95); /* Semi-transparent darker green */
+    padding: 30px 40px; /* Padding inside the container */
+    border-radius: 20px; /* Rounded corners */
+    /* Complex box-shadow for depth and a golden inner glow */
+    box-shadow: 0 8px 40px 0 rgba(0,0,0,0.7), 0 1.5px 0 #ffd700 inset;
+    text-align: center; /* Center text content */
+    width: 800px; /* Fixed width for the game */
+    position: relative; /* Needed for any absolute positioning inside */
+    overflow: hidden; /* Hide anything that goes outside */
+    animation: fade-in 1s ease; /* Gentle fade-in effect when the page loads */
+}
+
+/* Keyframe animation for the game container's fade-in */
+@keyframes fade-in {
+    from { opacity: 0; transform: scale(0.95);} /* Start slightly smaller and invisible */
+    to { opacity: 1; transform: scale(1);} /* End at full size and visible */
+}
+
+/* Styling for the main game title */
+h1 {
+    color: #ffd700; /* Golden yellow color */
+    letter-spacing: 2px; /* Spaced out letters */
+    /* Text shadow for depth and a glow effect */
+    text-shadow: 0 2px 10px #000, 0 0 8px #ffd70088;
+    font-size: 2.5em; /* Larger font size */
+    margin-bottom: 10px; /* Space below the title */
+    animation: shine 2s infinite linear alternate; /* Pulsating shine effect */
+}
+
+/* Keyframe animation for the title's shine effect */
+@keyframes shine {
+    0% { text-shadow: 0 2px 10px #000, 0 0 8px #ffd70088; } /* Initial shadow */
+    100% { text-shadow: 0 2px 20px #000, 0 0 20px #ffd700cc; } /* Brighter, wider shadow */
+}
+
+/* Layout for the dealer's and player's card sections */
+#game-board {
+    display: flex; /* Use flexbox to arrange sections side-by-side */
+    justify-content: space-around; /* Distribute space around items */
+    margin: 30px 0; /* Vertical margin */
+    gap: 40px; /* Space between the dealer and player sections */
+}
+
+/* Styling for the containers that hold the cards */
+.card-container {
+    display: flex; /* Flexbox for arranging cards within the container */
+    flex-wrap: wrap; /* Allow cards to wrap to the next line if needed */
+    min-height: 150px; /* Minimum height for visual consistency */
+    width: 320px; /* Fixed width for card containers */
+    border: 2.5px solid #ffd700; /* Golden border */
+    border-radius: 10px; /* Rounded corners */
+    padding: 15px; /* Padding inside the container */
+    background: linear-gradient(120deg, #0b3d15 80%, #ffd70022 100%); /* Dark green with a hint of gold */
+    box-shadow: 0 2px 16px #000a; /* Shadow for depth */
+    transition: box-shadow 0.3s; /* Smooth transition for hover effect */
+}
+
+/* Hover effect for card containers, making the shadow more prominent */
+.card-container:hover {
+    box-shadow: 0 4px 32px #ffd70055, 0 2px 16px #000a;
+}
+
+/* Styling for individual cards */
+.card {
+    background: linear-gradient(160deg, #fff 70%, #ffd70022 100%); /* White card background with a golden hint */
+    color: black; /* Black text for card values */
+    width: 80px; /* Fixed card width */
+    height: 120px; /* Fixed card height */
+    border-radius: 10px; /* Rounded card corners */
+    margin: 5px; /* Space between cards */
+    font-size: 2em; /* Large font size for card value */
+    display: flex; /* Use flexbox to center card content */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    position: relative; /* For positioning suit symbols */
+    box-shadow: 0 2px 8px #0006; /* Subtle card shadow */
+    transition: transform 0.2s, box-shadow 0.2s; /* Smooth transitions for hover and animation */
+    cursor: pointer; /* Indicate it's clickable (though not always true in Blackjack) */
+    animation: card-pop 0.5s; /* Animation for when a card appears */
+}
+
+/* Keyframe animation for a card popping into view */
+@keyframes card-pop {
+    from { transform: scale(0.7) rotate(-10deg); opacity: 0; } /* Start smaller, rotated, and invisible */
+    to { transform: scale(1) rotate(0deg); opacity: 1; } /* End at full size, no rotation, and visible */
+}
+
+/* Hover effect for cards, making them slightly larger and rotated */
+.card:hover {
+    transform: scale(1.08) rotate(-2deg);
+    box-shadow: 0 6px 24px #ffd70077, 0 2px 8px #0006;
+    z-index: 2; /* Bring hovered card to the front */
+}
+
+/* Styling for a hidden card (e.g., dealer's face-down card) */
+.card.hidden {
+    /* Patterned red background to signify a hidden card */
+    background: repeating-linear-gradient(
+        135deg,
+        #b71c1c,
+        #b71c1c 10px,
+        #a31515 10px,
+        #a31515 20px
+    );
+    box-shadow: 0 2px 8px #000a; /* Darker shadow */
+    color: #fff; /* White text for the hidden card (if any content is shown) */
+    animation: shake 0.5s; /* A little shake when it's hidden */
+}
+
+/* Keyframe animation for a subtle shake effect */
+@keyframes shake {
+    0% { transform: translateX(0);}
+    20% { transform: translateX(-5px);}
+    40% { transform: translateX(5px);}
+    60% { transform: translateX(-5px);}
+    80% { transform: translateX(5px);}
+    100% { transform: translateX(0);}
+}
+
+/* Styling for the suit symbols on cards */
+.card .suit {
+    position: absolute; /* Absolute positioning within the card */
+    font-size: 0.7em; /* Smaller font for suits */
+    opacity: 0.8; /* Slightly transparent */
+    filter: drop-shadow(0 0 2px #ffd70088); /* Subtle glow around the suit */
+    transition: color 0.3s; /* Smooth color transition */
+}
+
+/* Positioning for the top-left suit symbol */
+.card .suit.top-left {
+    top: 8px;
+    left: 10px;
+}
+
+/* Positioning for the bottom-right suit symbol, rotated */
+.card .suit.bottom-right {
+    bottom: 8px;
+    right: 10px;
+    transform: rotate(180deg); /* Flip it for the bottom corner */
+}
+
+/* Specific color for Hearts and Diamonds suits */
+.card.hearts, .card.diamonds {
+    color: #e53935; /* Red color */
+    text-shadow: 0 0 4px #ffd70055; /* Subtle golden glow for red suits */
+}
+
+/* Styling for all buttons within game controls */
+#game-controls button {
+    background: linear-gradient(90deg, #ffd700 60%, #fffbe6 100%); /* Golden yellow gradient */
+    color: #222; /* Dark text for contrast */
+    border: none; /* No border */
+    padding: 12px 28px; /* Padding for button size */
+    font-size: 1.1em; /* Slightly larger font */
+    cursor: pointer; /* Pointer cursor to indicate interactivity */
+    border-radius: 8px; /* Rounded corners */
+    margin: 8px; /* Space around buttons */
+    box-shadow: 0 2px 8px #0003; /* Subtle shadow */
+    transition: background 0.3s, transform 0.2s, box-shadow 0.2s; /* Smooth transitions */
+    font-weight: bold; /* Bold text */
+    letter-spacing: 1px; /* Spaced out letters */
+    outline: none; /* Remove outline on focus */
+}
+
+/* Hover effect for buttons that are not disabled */
+#game-controls button:hover:not(:disabled) {
+    background: linear-gradient(90deg, #ffec80 60%, #fffbe6 100%); /* Brighter yellow on hover */
+    transform: translateY(-2px) scale(1.05); /* Lift and slightly enlarge */
+    box-shadow: 0 4px 16px #ffd70055, 0 2px 8px #0003; /* More prominent shadow */
+}
+
+/* Active state for buttons (when clicked) */
+#game-controls button:active:not(:disabled) {
+    transform: scale(0.97); /* Slightly shrink when clicked */
+}
+
+/* Styling for disabled buttons */
+#game-controls button:disabled {
+    background: #cccccc; /* Grey background */
+    color: #888; /* Darker grey text */
+    cursor: not-allowed; /* Indicate it's not clickable */
+    box-shadow: none; /* No shadow */
+}
+
+/* Utility class to hide elements */
+.hidden {
+    display: none !important; /* Force hide element */
+}

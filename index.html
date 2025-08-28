@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackjack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <h1>Blackjack</h1>
+
+        <!-- Display area for the player's balance and the current bet amount -->
+        <div id="status-bar">
+            <span>Your Balance: R<span id="balance">500</span></span>
+            <span style="margin-left: 20px;">Current Bet: R<span id="current-bet">10</span></span>
+        </div>
+
+        <!-- Section for displaying dealer's and player's cards and their respective sums -->
+        <div id="game-board">
+            <div id="dealer-section">
+                <h2>Dealer's Hand (<span id="dealer-sum">0</span>)</h2>
+                <div id="dealer-cards" class="card-container"></div>
+            </div>
+
+            <div id="player-section">
+                <h2>Your Hand (<span id="player-sum">0</span>)</h2>
+                <div id="player-cards" class="card-container"></div>
+            </div>
+        </div>
+
+        <!-- Controls for betting and in-game actions like Hit and Stand -->
+        <div id="game-controls">
+            <p id="message"></p>
+            <div id="betting">
+                <p>
+                    Bet:
+                    <!-- Dropdown to select the bet amount -->
+                    <select id="bet-amount">
+                        <option value="10">10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                        <option value="200">200</option>
+                        <option value="500">500</option>
+                        <option value="1000">1000</option>
+                        <option value="1500">1500</option>
+                        <option value="2000">2000</option>
+                        <option value="2500">2500</option>
+                        <option value="3000">3000</option>
+                        <option value="3500">3500</option>
+                        <option value="4000">4000</option>
+                        <option value="4500">4500</option>
+                        <option value="5000">5000</option>
+                        <option value="10000">10000</option>
+                    </select>
+                </p>
+                <!-- Button to start a new round by dealing cards -->
+                <button id="deal-button">Deal</button>
+            </div>
+            <!-- Action buttons for the player, hidden until a round starts -->
+            <div id="player-actions" class="hidden">
+                <button id="hit-button">Hit</button>
+                <button id="stand-button">Stand</button>
+            </div>
+            <!-- Button to start a brand new game, hidden until a round ends -->
+            <button id="new-game-button" class="hidden">New Game</button>
+        </div>
+    </div>
+
+    <script>
+        // Get references to the bet amount dropdown and the current bet display
+        const betAmount = document.getElementById('bet-amount');
+        const currentBet = document.getElementById('current-bet');
+
+        // Add an event listener to update the displayed current bet whenever the dropdown value changes
+        betAmount.addEventListener('change', function() {
+            currentBet.textContent = betAmount.value;
+        });
+
+        // Set the initial current bet display to match the default selected value in the dropdown when the page loads
+        currentBet.textContent = betAmount.value;
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
